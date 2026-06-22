@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>하이디라오 카드내기</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="card">
+    <h1>점수 계산기</h1>
+    <p class="subtitle">이름과 기준값, 현재 체중·체지방률을 입력하세요.</p>
+
+    <form id="score-form">
+      <label for="name">이름</label>
+      <input type="text" id="name" placeholder="예: 홍길동" required />
+
+      <div class="field-group">
+        <div class="field">
+          <label for="base-weight">기준 체중 (kg)</label>
+          <input type="number" id="base-weight" step="0.01" min="0" placeholder="예: 67.51" required />
+        </div>
+        <div class="field">
+          <label for="base-fat">기준 체지방률 (%)</label>
+          <input type="number" id="base-fat" step="0.1" min="0" placeholder="예: 20.0" required />
+        </div>
+      </div>
+
+      <div class="field-group">
+        <div class="field">
+          <label for="weight">현재 체중 (kg)</label>
+          <input type="number" id="weight" step="0.01" min="0" placeholder="예: 64.50" required />
+        </div>
+        <div class="field">
+          <label for="fat">현재 체지방률 (%)</label>
+          <input type="number" id="fat" step="0.1" min="0" placeholder="예: 18.5" required />
+        </div>
+      </div>
+
+      <button type="submit">점수 계산</button>
+    </form>
+
+    <section id="result" class="result hidden">
+      <p id="result-name" class="result-name"></p>
+      <div class="score">
+        <span id="score-value">0</span>
+        <span class="score-unit">점</span>
+      </div>
+      <ul class="breakdown">
+        <li><span>체중 감소량</span> <strong id="weight-loss">-</strong></li>
+        <li><span>체지방 감소량</span> <strong id="fat-loss">-</strong></li>
+        <li class="formula"><span>계산식</span> <strong id="formula">-</strong></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <p>점수 = (체중감소량 × 0.4 + 체지방감소량 × 0.6) × 100</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
